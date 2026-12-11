@@ -13,13 +13,24 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce every hard rule of the contest before anything is written.
+
+    One line only, 1-240 characters, no leading or trailing whitespace,
+    and no control characters that could smuggle in a second line.
+    """
+    assert 1 <= len(line) <= 240, "entry must be 1-240 characters"
+    assert "\n" not in line and "\r" not in line, "entry must be one line"
+    assert line.strip() == line and line.strip(), "entry must not be blank"
+    assert all(ch.isprintable() for ch in line), "entry must be printable"
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 240, "entry must be 1-240 characters"
-    assert "\n" not in LINE, "entry must be exactly one line"
-    assert LINE.strip() == LINE and LINE.strip(), "entry must not be blank"
+    line = validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+        handle.write(line)
 
 
 if __name__ == "__main__":
